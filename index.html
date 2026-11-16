@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ignacio Quiroz Vargas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ignacio Quiroz Vargas: theoretical physics at Rice University. Holographic open quantum systems, quantum fields in the early universe, teaching string theory, engineering and endurance sport.">
+<meta name="author" content="Ignacio Quiroz Vargas">
+<link rel="canonical" href="https://nacho1708.github.io/">
+<meta property="og:url" content="https://nacho1708.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ignacio Quiroz Vargas">
+<meta property="og:description" content="Holography, open quantum systems and the early universe. Physics and electrical engineering at Rice University.">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%230E1726' stroke-width='2.4'/%3E%3Cpath d='M4.9 20.5A12 12 0 0 1 27.1 20.5' fill='none' stroke='%230B7A72' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<script>
+  /* Apply a saved theme choice before first paint. */
+  (function () {
+    try {
+      var t = localStorage.getItem('iqv-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+/* Layout: boundary and bulk. Each section has a quiet label rail (the boundary) beside its detail (the bulk);
+   the hero holds one live AdS disk. Cool paper, navy ink, one teal accent for physics, amber for the human side. */
+:root {
+  --paper: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #0E1726;
+  --ink-2: #3A4659;
+  --muted: #667185;
+  --rule: #DCE2EA;
+  --accent: #0B7A72;
+  --accent-ink: #075F58;
+  --accent-soft: rgba(11, 122, 114, 0.12);
+  --warm: #C27A16;
+  --warm-ink: #8A520C;
+  --warm-soft: rgba(194, 122, 22, 0.13);
+  --tile: rgba(14, 23, 38, 0.24);
+  --tile-fill: rgba(11, 122, 114, 0.055);
+  --horizon: #0E1726;
+  --shadow: 0 1px 2px rgba(14, 23, 38, 0.05), 0 10px 30px rgba(14, 23, 38, 0.06);
+
+  --font-display: "STIX Two Text", "STIX Two", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --maxw: 1160px;
+  --radius: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0A0F17;
+    --surface: #101724;
+    --ink: #E8EDF4;
+    --ink-2: #B8C2D0;
+    --muted: #8B97A9;
+    --rule: #1F2937;
+    --accent: #4CC9BC;
+    --accent-ink: #72DACE;
+    --accent-soft: rgba(76, 201, 188, 0.14);
+    --warm: #F0B44C;
+    --warm-ink: #F3C46E;
+    --warm-soft: rgba(240, 180, 76, 0.14);
+    --tile: rgba(232, 237, 244, 0.17);
+    --tile-fill: rgba(76, 201, 188, 0.06);
+    --horizon: #000000;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0A0F17;
+  --surface: #101724;
+  --ink: #E8EDF4;
+  --ink-2: #B8C2D0;
+  --muted: #8B97A9;
+  --rule: #1F2937;
+  --accent: #4CC9BC;
+  --accent-ink: #72DACE;
+  --accent-soft: rgba(76, 201, 188, 0.14);
+  --warm: #F0B44C;
+  --warm-ink: #F3C46E;
+  --warm-soft: rgba(240, 180, 76, 0.14);
+  --tile: rgba(232, 237, 244, 0.17);
+  --tile-fill: rgba(76, 201, 188, 0.06);
+  --horizon: #000000;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--paper);
+}
+img { max-width: 100%; }
+a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--accent-soft); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; text-wrap: balance; margin: 0; color: var(--ink); }
+p { margin: 0; }
+i, em { font-style: italic; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 60; }
+.skip:focus { left: 16px; background: var(--surface); color: var(--ink); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--rule); }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink); text-decoration: none;
+  font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; white-space: nowrap;
+}
+.brand-mark { width: 26px; height: 26px; flex: none; }
+.brand-mark circle { fill: none; stroke: var(--ink); stroke-width: 2; }
+.brand-mark path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+nav.sections { margin-left: auto; min-width: 0; }
+.nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  display: block; padding: 6px 10px; border-radius: 6px;
+  color: var(--ink-2); text-decoration: none; font-size: 0.9rem; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+.nav-links a.active { color: var(--accent-ink); background: var(--accent-soft); }
+.theme-toggle {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink-2); cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle[data-mode="dark"] .i-moon, .theme-toggle[data-mode="light"] .i-sun { display: none; }
+@media (max-width: 1060px) {
+  .nav { flex-wrap: wrap; gap: 0 12px; padding-top: 8px; }
+  .theme-toggle { margin-left: auto; }
+  nav.sections {
+    order: 3; width: 100%; margin-left: 0;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  nav.sections::-webkit-scrollbar { display: none; }
+  nav.sections.more {
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .nav-links { padding: 6px 0 8px; }
+  .nav-links li:first-child a { padding-left: 0; }
+  .nav-links li:first-child a.active { padding-left: 10px; }
+}
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(40px, 6vw, 84px) clamp(36px, 5vw, 64px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero-text { min-width: 0; }
+.hero-id { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.portrait {
+  width: 76px; height: 76px; border-radius: 50%; flex: none; object-fit: cover;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 28%, var(--surface), var(--accent-soft));
+  border: 1px solid var(--rule);
+  font-family: var(--font-display); font-size: 1.25rem; color: var(--accent-ink); letter-spacing: 0.04em;
+}
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.55;
+}
+h1 { font-size: clamp(2.6rem, 1.3rem + 4.4vw, 4.5rem); line-height: 1.0; letter-spacing: -0.018em; }
+.lede {
+  font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.62rem);
+  line-height: 1.35; color: var(--ink); margin-top: 20px; max-width: 32ch;
+}
+.bio { margin-top: 18px; max-width: 62ch; color: var(--ink-2); font-size: 1.02rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px;
+  font-weight: 500; font-size: 0.95rem; text-decoration: none;
+  border: 1px solid var(--rule); color: var(--ink); background: var(--surface);
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn svg, .ic { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.profiles { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.profiles a { color: var(--ink-2); }
+
+.disk-fig { margin: 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.disk-wrap { width: 100%; max-width: 500px; aspect-ratio: 1 / 1; position: relative; }
+#ads { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; border-radius: 50%; }
+.disk-fig figcaption { width: 100%; max-width: 470px; margin-top: 12px; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+.readout {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px;
+  padding: 10px 0; margin-bottom: 10px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2);
+}
+.readout b { color: var(--accent-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.math { font-family: var(--font-display); font-size: 1.04rem; color: var(--ink); white-space: nowrap; }
+
+/* ---------- now strip ---------- */
+.now { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.now-grid { display: grid; grid-template-columns: 150px repeat(4, minmax(0, 1fr)); gap: 28px; padding-block: 30px; }
+@media (max-width: 1000px) {
+  .now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .now-label { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .now-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.now-label { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; font-weight: 500; }
+.now-label span {
+  display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 0.74rem;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 400;
+}
+.now-item h3 {
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-ink); font-weight: 500; margin-bottom: 6px;
+}
+.now-item.warm h3 { color: var(--warm-ink); }
+.now-item p { font-size: 0.94rem; color: var(--ink-2); }
+
+/* ---------- sections ---------- */
+.section { padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 64px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+.section-head { align-self: start; position: sticky; top: 96px; }
+.section-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.35rem); line-height: 1.08; }
+.section-head p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; max-width: 30ch; }
+.section-body { min-width: 0; }
+@media (max-width: 1060px) { .section { scroll-margin-top: 100px; } }
+@media (max-width: 900px) {
+  .section-grid { grid-template-columns: minmax(0, 1fr); }
+  .section-head { position: static; }
+}
+.intro { font-size: 1.08rem; color: var(--ink-2); max-width: 68ch; }
+.intro + .intro { margin-top: 14px; }
+.subhead {
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; margin: 36px 0 6px;
+}
+.subhead:first-child { margin-top: 0; }
+
+.meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.3;
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule);
+  color: var(--ink-2); background: var(--surface); text-decoration: none;
+}
+a.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.chip .ic { width: 12px; height: 12px; }
+.chip.status { border-color: transparent; background: var(--warm-soft); color: var(--warm-ink); }
+.chip.todo { border-style: dashed; color: var(--muted); background: transparent; }
+/* public build: unfinished placeholders stay hidden until they are filled in */
+.chip.todo, .plate .ph { display: none; }
+.photo-slot:not(:has(img)) { display: none; }
+.photos:not(:has(img)) { display: none; }
+
+/* research threads */
+.threads { margin-top: 28px; }
+.thread {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px;
+  padding-block: 32px; border-top: 1px solid var(--rule);
+}
+.thread-text { min-width: 0; }
+.thread h3 { font-size: 1.48rem; line-height: 1.2; }
+.thread .summary { margin-top: 14px; }
+.points { margin: 14px 0 0; padding-left: 1.15em; color: var(--ink-2); }
+.points li + li { margin-top: 8px; }
+.points li::marker { color: var(--accent); }
+@media (max-width: 1080px) {
+  .thread { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .thread .fig { max-width: 440px; }
+}
+.fig {
+  margin: 0; align-self: start; min-width: 0;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 14px 12px;
+}
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig figcaption { margin-top: 10px; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+.svg-ink { stroke: var(--ink); fill: none; }
+.svg-muted { stroke: var(--muted); fill: none; }
+.svg-accent { stroke: var(--accent); fill: none; }
+.svg-warm { stroke: var(--warm); fill: none; }
+.svg-rule { stroke: var(--rule); fill: none; }
+.svg-fill-ink { fill: var(--ink); stroke: none; }
+.svg-fill-accent { fill: var(--accent); stroke: none; }
+.svg-fill-warm { fill: var(--warm); stroke: none; }
+.svg-fill-soft { fill: var(--accent-soft); }
+.svg-horizon { fill: var(--horizon); stroke: var(--ink); stroke-width: 1.2; }
+.svg-text { fill: var(--muted); font-family: var(--font-mono); font-size: 10.5px; }
+.svg-label { fill: var(--ink-2); font-family: var(--font-body); font-size: 12.5px; }
+.svg-math { fill: var(--ink); font-family: var(--font-display); font-style: italic; font-size: 14px; }
+.svg-big { font-size: 24px; }
+
+.earlier { margin-top: 8px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.earlier > h3 { font-size: 1.3rem; }
+.earlier > p { margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
+.cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+@media (max-width: 640px) { .cards-2 { grid-template-columns: minmax(0, 1fr); } }
+.mini {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.mini h4 { font-size: 1.14rem; line-height: 1.25; }
+.mini .meta { margin-top: 0; }
+.mini p { font-size: 0.92rem; color: var(--ink-2); }
+.mini .links { margin-top: auto; padding-top: 6px; }
+
+/* papers */
+.refs { list-style: none; margin: 0; padding: 0; }
+.ref { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-block: 18px; border-top: 1px solid var(--rule); }
+.ref:first-child { border-top: 0; padding-top: 6px; }
+.ref-num { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; padding-top: 4px; }
+.ref-title { font-family: var(--font-display); font-size: 1.26rem; line-height: 1.3; color: var(--ink); }
+.ref-authors { margin-top: 4px; color: var(--ink-2); }
+.ref-authors strong { color: var(--ink); font-weight: 600; }
+.ref-pub { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.ref .links { margin-top: 10px; }
+
+/* talks */
+.talks { list-style: none; margin: 0; padding: 0; }
+.talk { padding-block: 18px; border-top: 1px solid var(--rule); }
+.talk:first-child { border-top: 0; padding-top: 6px; }
+.talk-title { font-family: var(--font-display); font-size: 1.14rem; line-height: 1.35; color: var(--ink); }
+.venues { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.venues li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 0.92rem; color: var(--ink-2); }
+.venues time { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.venues a { white-space: nowrap; }
+.tag {
+  display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 4px; vertical-align: 1px;
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.tag.warm { background: var(--warm-soft); color: var(--warm-ink); }
+@media (max-width: 520px) { .venues li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.attended { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--ink-2); }
+
+/* teaching */
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .courses { grid-template-columns: minmax(0, 1fr); } }
+.course {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.course .term {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px;
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.course h3 { font-size: 1.5rem; line-height: 1.15; }
+.course p { color: var(--ink-2); font-size: 0.95rem; }
+.formula {
+  font-family: var(--font-display); font-size: 1.3rem; text-align: center; color: var(--ink);
+  padding: 12px; border-radius: 8px; background: var(--paper); border: 1px dashed var(--rule);
+}
+.formula small { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.course .links { margin-top: auto; padding-top: 4px; }
+.roles { list-style: none; margin: 0; padding: 0; }
+.role { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.role:first-child { border-top: 0; padding-top: 6px; }
+.role h4 { font-size: 1.12rem; line-height: 1.3; }
+.role .when { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+.role p { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.94rem; }
+.role .links { grid-column: 1 / -1; margin-top: 4px; }
+@media (max-width: 520px) { .role { grid-template-columns: minmax(0, 1fr); } }
+
+/* schools and honors */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+@media (max-width: 1000px) { .two-col { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.two-col > div { min-width: 0; }
+.school { padding-block: 14px; border-top: 1px solid var(--rule); }
+.school:first-of-type { border-top: 0; padding-top: 4px; }
+.school h4 { font-size: 1.1rem; line-height: 1.3; }
+.school p { margin-top: 6px; color: var(--ink-2); font-size: 0.92rem; }
+.honors { list-style: none; margin: 0; padding: 0; }
+.year-group { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding-block: 12px; border-top: 1px solid var(--rule); }
+.year-group:first-child { border-top: 0; padding-top: 4px; }
+.year { font-family: var(--font-mono); color: var(--accent-ink); font-size: 0.85rem; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.year-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.year-group li { font-size: 0.93rem; color: var(--ink-2); }
+.year-group li strong { color: var(--ink); font-weight: 600; }
+.coursework { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.93rem; color: var(--ink-2); }
+
+/* engineering */
+.eng-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+.eng-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .eng-grid, .eng-grid.two { grid-template-columns: minmax(0, 1fr); } }
+.eng-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+}
+.plate {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
+  display: grid; place-items: center; color: var(--accent);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 20px 20px; background-position: -1px -1px;
+  border-bottom: 1px solid var(--rule);
+}
+.plate svg { width: 68px; height: 68px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.eng-grid.two .plate { aspect-ratio: 2.4 / 1; }
+@media (max-width: 760px) { .plate, .eng-grid.two .plate { aspect-ratio: 2.4 / 1; } }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plate .ph {
+  position: absolute; right: 10px; bottom: 8px;
+  font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.eng-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.eng-body h4 { font-size: 1.2rem; line-height: 1.25; }
+.eng-body .meta { margin-top: 0; }
+.eng-body p { font-size: 0.92rem; color: var(--ink-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tags span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+.award {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.02em;
+  color: var(--warm-ink); background: var(--warm-soft); padding: 4px 8px; border-radius: 6px;
+}
+.toolbox { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); display: grid; gap: 10px; font-size: 0.92rem; color: var(--ink-2); }
+.toolbox b {
+  display: inline-block; min-width: 9.5em; font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+
+/* beyond physics */
+.race { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); }
+.race-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
+.race h3 { font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.3rem); line-height: 1.1; }
+.race .when { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warm-ink); }
+.race > p { margin-top: 10px; color: var(--ink-2); max-width: 62ch; }
+.course-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 24px; background: var(--rule); }
+.course-bar span { display: block; height: 100%; }
+.seg-swim { background: var(--accent); width: 1.68%; }
+.seg-bike { background: var(--ink-2); width: 79.65%; }
+.seg-run { background: var(--warm); width: 18.67%; }
+.course-scale { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.legs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+@media (max-width: 640px) { .legs { grid-template-columns: minmax(0, 1fr); } }
+.leg { border-top: 3px solid var(--accent); padding-top: 10px; }
+.leg.bike { border-top-color: var(--ink-2); }
+.leg.run { border-top-color: var(--warm); }
+.leg .what { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.leg .dist { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
+.leg p { font-size: 0.9rem; color: var(--ink-2); margin-top: 2px; }
+.race .links { margin-top: 20px; }
+.life-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
+@media (max-width: 760px) { .life-grid { grid-template-columns: minmax(0, 1fr); } }
+.life-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.life-card h3 { font-size: 1.3rem; }
+.life-card p { margin-top: 10px; color: var(--ink-2); font-size: 0.95rem; }
+.pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.pill-list li { font-size: 0.86rem; padding: 4px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2); }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+@media (max-width: 640px) { .photos { grid-template-columns: minmax(0, 1fr); } }
+.photo-slot {
+  position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden;
+  border: 1px dashed var(--rule); border-radius: var(--radius);
+  display: grid; place-items: center; text-align: center; padding: 12px;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); line-height: 1.5;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, var(--accent-soft) 10px 11px);
+}
+.photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* contact */
+.contact-lede { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.25; max-width: 30ch; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.email {
+  font-family: var(--font-mono); font-size: clamp(1.02rem, 0.9rem + 0.8vw, 1.35rem); color: var(--ink);
+  padding: 8px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  -webkit-user-select: all; user-select: all; overflow-wrap: anywhere;
+}
+.btn-small { padding: 8px 12px; font-size: 0.88rem; cursor: pointer; font-family: var(--font-body); }
+.contact-links { margin-top: 22px; }
+.contact-meta { margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+
+.site-footer { border-top: 1px solid var(--rule); padding-block: 26px; font-size: 0.85rem; color: var(--muted); }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ignacio Quiroz Vargas",
+  "email": "mailto:iaq1@rice.edu",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Rice University" },
+  "homeLocation": { "@type": "Place", "name": "Houston, Texas" },
+  "knowsLanguage": ["es", "en", "ja", "de"],
+  "knowsAbout": ["Holography", "AdS/CFT", "Open quantum systems", "Quantum field theory in curved spacetime", "Cosmological gravitational particle production", "String theory"],
+  "sameAs": ["https://www.linkedin.com/in/ignacio-quiroz-vargas-rice/"]
+}
+</script>
+</head>
+<body>
+<!--
+  HOW TO UPDATE THIS PAGE
+  Everything that still needs your input is marked "TODO" in a comment, or shown on the page as a dashed chip.
+  - Portrait: put a square photo at assets/portrait.jpg and swap the .portrait <div> in the hero for the <img> in its comment.
+  - Project and life photos: put them in assets/ and add <img src="assets/..." alt="..."> inside the matching .plate or .photo-slot.
+  - Links: replace each <span class="chip todo"> with <a class="chip" href="...">.
+-->
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M6 10L11 5M6.5 5H11v4.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 48 48"><path d="M24 5c5.5 5 8 12.5 6.5 22h-13C16 17.5 18.5 10 24 5z"/><circle cx="24" cy="17" r="3"/><path d="M17.6 22.5L12 29v5l6.6-3.6M30.4 22.5L36 29v5l-6.6-3.6"/><path d="M20.5 31.5c0 4.5 2 7 3.5 10.5 1.5-3.5 3.5-6 3.5-10.5"/></symbol>
+  <symbol id="i-leg" viewBox="0 0 48 48"><circle cx="15" cy="11" r="3.5"/><path d="M17.6 13.6L27 23"/><circle cx="28.6" cy="24.6" r="2.4"/><path d="M27.2 26.6L19 37"/><path d="M17 37.5h13"/><path d="M36.5 10.5l4-2.5M37.5 16h5M36.5 21.5l4 2.5"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 48 48"><path d="M6 24c5-7 15-10 24-4l7-6v20l-7-6c-9 6-19 3-24-4z"/><circle cx="14" cy="22" r="1.4"/><circle cx="41" cy="10" r="1.7"/><circle cx="44.5" cy="5.5" r="1.1"/><path d="M18 31.5c2 2 5 3 8 2.6"/></symbol>
+  <symbol id="i-arm" viewBox="0 0 48 48"><path d="M7 41h20"/><path d="M17 41v-7"/><circle cx="17" cy="31" r="3"/><path d="M19.2 28.8l8.6-8.6"/><circle cx="30" cy="18" r="2.6"/><path d="M32.4 17.2l5.6 1.8"/><path d="M38 14.5v9M38 14.5l4.5-2.2M38 23.5l4.5 2.2"/></symbol>
+  <symbol id="i-projector" viewBox="0 0 48 48"><rect x="4" y="27" width="15" height="11" rx="2"/><circle cx="11.5" cy="32.5" r="2.5"/><path d="M19.5 29L37 16.5M19.5 36L37 43" stroke-dasharray="2 3"/><path d="M33 22l5 3v6l-5 3-5-3v-6z"/></symbol>
+  <symbol id="i-vr" viewBox="0 0 48 48"><path d="M9 17h30a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-9l-3-4h-6l-3 4H9a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z"/><path d="M5 22.5H2M43 22.5h3"/><circle cx="16" cy="24.5" r="3"/><circle cx="32" cy="24.5" r="3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 48 48"><path d="M7 19.5h6l8-7v23l-8-7H7z"/><path d="M27 18c2.5 3 2.5 9 0 12M32 14c4.5 5 4.5 15 0 20M37 10c6.5 7 6.5 21 0 28"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#main" aria-label="Ignacio Quiroz Vargas, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="M4.9 20.5A12 12 0 0 1 27.1 20.5"/></svg>
+      <span>Ignacio Quiroz Vargas</span>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#training">Schools &amp; honors</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#life">Beyond physics</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="name">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-id">
+        <!-- TODO(photo): replace this div with <img class="portrait" src="assets/portrait.jpg" alt="Ignacio Quiroz Vargas"> -->
+        <div class="portrait" role="img" aria-label="Monogram: Ignacio Quiroz Vargas">IQV</div>
+        <p class="eyebrow">hep-th · gr-qc<br>Rice University · Houston</p>
+      </div>
+      <h1 id="name">Ignacio Quiroz Vargas</h1>
+      <p class="lede">I study open quantum systems in holography and quantum fields in the early universe.</p>
+      <p class="bio">I'm completing a double degree in physics and electrical &amp; computer engineering at Rice University, and I'm applying to PhD programs in high-energy theory for Fall&nbsp;2027. I work with Andreas Karch (UT&nbsp;Austin) on holographic baths and dissipation, and with Andrew Long and Kaden Hazzard (Rice) on particle production in curved spacetime and on paraparticles. I grew up in La&nbsp;Paz, Bolivia.</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/Ignacio_Quiroz_Vargas_CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-down"/></svg>CV (PDF)</a>
+        <a class="btn" href="https://arxiv.org/abs/2609.28644" target="_blank" rel="noopener">Latest paper<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+      </div>
+      <ul class="profiles">
+        <li><a href="https://www.linkedin.com/in/ignacio-quiroz-vargas-rice/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://inspirehep.net/literature?q=arxiv%3A2609.28644" target="_blank" rel="noopener">INSPIRE-HEP</a></li>
+        <li><a href="https://arxiv.org/search/?searchtype=author&amp;query=Quiroz+Vargas%2C+Ignacio" target="_blank" rel="noopener">arXiv listing</a></li>
+      </ul>
+    </div>
+
+    <figure class="disk-fig">
+      <div class="disk-wrap">
+        <canvas id="ads" tabindex="0" role="img"
+          aria-label="Interactive Poincaré disk with a {5,4} hyperbolic tiling. A boundary arc A and its Ryu–Takayanagi geodesic follow your pointer; arrow keys also move it."></canvas>
+      </div>
+      <figcaption>
+        <div class="readout" aria-live="polite">
+          <span>ℓ/L = <b id="ellL">0.25</b></span>
+          <span class="math"><i>S</i><sub><i>A</i></sub> = (<i>c</i>/3) log[(<i>L</i>/π<i>ε</i>) sin(π<i>ℓ</i>/<i>L</i>)]</span>
+        </div>
+        <p>Point anywhere in the disk, or drag on a phone. The teal curve <i>γ</i><sub><i>A</i></sub> is the shortest path through the bulk that ends on the gold boundary arc <i>A</i>; by the Ryu–Takayanagi formula its length gives the entanglement entropy of <i>A</i>. The background is the {5,4} tiling behind the HaPPY code, which I simulated in 2025.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="now" aria-labelledby="now-h">
+  <div class="wrap now-grid">
+    <h2 class="now-label" id="now-h">Now<span>November 2026</span></h2>
+    <div class="now-item">
+      <h3>Research</h3>
+      <p>Writing up <i>Scaling Down, Heating Up</i> with Andreas Karch's group, and studying a paraparticle SYK model with Kaden Hazzard.</p>
+    </div>
+    <div class="now-item">
+      <h3>Teaching</h3>
+      <p>Preparing <i>Quantum Gravity</i> (COLL 166), a 14-week course I'll teach at Rice in Spring 2027.</p>
+    </div>
+    <div class="now-item">
+      <h3>Building</h3>
+      <p>Navigation and electronics for Filter Fish, an autonomous pool-filtration robot, for my senior design project.</p>
+    </div>
+    <div class="now-item warm">
+      <h3>Training</h3>
+      <p>For my first half Ironman next semester: 1.9&nbsp;km swim, 90&nbsp;km bike, 21.1&nbsp;km run.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="section" id="research" aria-labelledby="research-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="research-h">Research</h2>
+      <p>Holography, open quantum systems, and quantum fields in the early universe.</p>
+    </header>
+    <div class="section-body">
+      <p class="intro">Most of my work asks what happens when a quantum system is not isolated. In holography I couple a conformal field theory to a bath and follow how energy leaks out, through quasinormal modes, spectral densities and dissipation rates. In cosmology the expanding universe plays a similar role and creates particles out of the vacuum.</p>
+      <p class="intro">Next, I want to understand how black holes encode quantum information, and how quantum gravity and string theory constrain the early universe.</p>
+
+      <div class="threads">
+        <article class="thread">
+          <div class="thread-text">
+            <h3>A holographic open quantum system</h3>
+            <p class="meta">May – Sept 2026 · with Merna Youssef · mentor Andreas Karch, UT Austin</p>
+            <p class="summary">I coupled two conformal field theories through a double-trace deformation and traced one of them out as a bath, using the Schwinger–Keldysh formalism. The retarded response of the remaining system gives its quasinormal modes, which I derived in closed form at weak coupling for AdS–BTZ and BTZ–BTZ systems.</p>
+            <ul class="points">
+              <li>Agrees with earlier numerical results for nonrotating black holes, and extends the analytic result to rotating BTZ geometries.</li>
+              <li>A double pole in the black-hole response splits into two branches, which accounts for a part of the spectrum a naive expansion misses.</li>
+              <li>Beyond weak coupling: an optical-depth equation for AdS–BTZ. The damping rate follows from the fraction of wave energy transmitted into the bath and the time between successive encounters with the boundary.</li>
+            </ul>
+            <div class="links">
+              <a class="chip" href="https://arxiv.org/abs/2609.28644" target="_blank" rel="noopener">arXiv:2609.28644<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="chip" href="https://arxiv.org/pdf/2609.28644" target="_blank" rel="noopener">PDF<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="chip" href="#talks">Talks on this work</a>
+            </div>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 360 236" role="img" aria-labelledby="figA-t">
+              <title id="figA-t">An AdS disk (the system) with a wave bouncing inside and losing energy at each boundary encounter, coupled to a BTZ black-hole disk (the bath).</title>
+              <defs>
+                <marker id="arrA" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="svg-fill-warm"/></marker>
+              </defs>
+              <circle cx="92" cy="112" r="72" class="svg-ink" stroke-width="1.5"/>
+              <g class="svg-accent" stroke-width="1.8" stroke-linecap="round">
+                <line x1="92" y1="40" x2="49.7" y2="170.2"/>
+                <line x1="49.7" y1="170.2" x2="160.5" y2="89.8" opacity="0.78"/>
+                <line x1="160.5" y1="89.8" x2="23.5" y2="89.8" opacity="0.6"/>
+                <line x1="23.5" y1="89.8" x2="134.3" y2="170.2" opacity="0.45"/>
+                <line x1="134.3" y1="170.2" x2="92" y2="40" opacity="0.32"/>
+              </g>
+              <g class="svg-warm" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrA)">
+                <line x1="47.9" y1="172.7" x2="37.3" y2="187.3"/>
+                <line x1="163.3" y1="88.8" x2="177.6" y2="84.2"/>
+                <line x1="20.7" y1="88.8" x2="9.3" y2="85.1"/>
+                <line x1="136.1" y1="172.7" x2="141.4" y2="180"/>
+                <line x1="92" y1="37" x2="92" y2="30"/>
+              </g>
+              <path d="M164 112l4-6 6 12 6-12 6 12 6-12 4 6" class="svg-muted" stroke-width="1.5" stroke-linejoin="round"/>
+              <text x="180" y="153" text-anchor="middle" class="svg-math" font-size="13">λ 𝒪₁𝒪₂</text>
+              <circle cx="268" cy="112" r="72" class="svg-ink" stroke-width="1.5"/>
+              <circle cx="268" cy="112" r="24" class="svg-horizon"/>
+              <text x="268" y="150" text-anchor="middle" class="svg-text">horizon</text>
+              <text x="92" y="226" text-anchor="middle" class="svg-label">AdS₃ · system</text>
+              <text x="268" y="226" text-anchor="middle" class="svg-label">BTZ · bath</text>
+            </svg>
+            <figcaption>Schematic. Each time a wave in AdS returns to the boundary, part of its energy crosses into the black-hole bath.</figcaption>
+          </figure>
+        </article>
+
+        <article class="thread">
+          <div class="thread-text">
+            <h3>An atlas of conformal baths</h3>
+            <p class="meta">July 2026 – present · Andreas Karch's group, UT Austin</p>
+            <p class="summary">Can spectral densities and dissipation be recovered directly from conformal field theory? I fixed the normalization of a conformal bath's spectral density using holography, then derived how its frequency dependence changes when the system touches the bath over a lower-dimensional region, down to a single point contact.</p>
+            <ul class="points">
+              <li>General expressions at finite temperature, finite volume and lower-dimensional support, and every combination of the three.</li>
+              <li>At finite volume and temperature the field-theory results reproduce the gravity results for AdS and BTZ.</li>
+              <li>For two weakly coupled BTZ black holes, the anomalous dimension of the relative stress tensor sets how fast a small temperature difference relaxes.</li>
+            </ul>
+            <div class="links">
+              <span class="chip status">Preprint planned · Nov 2026</span>
+            </div>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 360 196" role="img" aria-labelledby="figB-t">
+              <title id="figB-t">Three baths drawn as squares. The region where the system touches the bath shrinks from the whole square, to a line, to a single point.</title>
+              <defs>
+                <marker id="arrB" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="svg-fill-ink"/></marker>
+              </defs>
+              <rect x="18" y="16" width="94" height="94" rx="4" class="svg-accent svg-fill-soft" stroke-width="1.6"/>
+              <rect x="133" y="16" width="94" height="94" rx="4" class="svg-ink" stroke-width="1.3"/>
+              <line x1="141" y1="63" x2="219" y2="63" class="svg-accent" stroke-width="4" stroke-linecap="round"/>
+              <rect x="248" y="16" width="94" height="94" rx="4" class="svg-ink" stroke-width="1.3"/>
+              <circle cx="295" cy="63" r="5.5" class="svg-fill-accent"/>
+              <text x="65" y="132" text-anchor="middle" class="svg-label">whole region</text>
+              <text x="180" y="132" text-anchor="middle" class="svg-label">a line</text>
+              <text x="295" y="132" text-anchor="middle" class="svg-label">a point</text>
+              <line x1="40" y1="154" x2="318" y2="154" class="svg-muted" stroke-width="1.2" marker-end="url(#arrB)"/>
+              <text x="180" y="180" text-anchor="middle" class="svg-math">J(ω) ∝ ω^α, with α shifting as the contact shrinks</text>
+            </svg>
+            <figcaption>Each square is the bath; teal marks where the system couples to it.</figcaption>
+          </figure>
+        </article>
+
+        <article class="thread">
+          <div class="thread-text">
+            <h3>Particle production in a closed universe</h3>
+            <p class="meta">Apr 2025 – present · senior thesis with Andrew Long, Rice · gravitino extension with Edward Kolb and Evan McDonough</p>
+            <p class="summary">How does spatial curvature change the gravitational production of dark matter at the end of inflation? I solved the Friedmann equations in a positively curved universe, expanded a massive scalar in hyperspherical harmonics on S³, and solved the discrete mode equations numerically to get the produced spectrum.</p>
+            <ul class="points">
+              <li>Short-wavelength modes recover the spatially flat spectrum, while the longest modes respond nonmonotonically as the initial curvature grows.</li>
+              <li>Outside the adiabatic regime the occupation number depends on the choice of initial vacuum, so we describe those modes by the field variance averaged over a Hubble-sized region.</li>
+              <li>Gravitinos in supergravity: I reproduced the model's inflaton potential, computed the time-dependent gravitino mass from the Kähler potential and superpotential, and checked analytically that the longitudinal mode propagates at the speed of light.</li>
+            </ul>
+            <div class="links">
+              <span class="chip status">Preprint planned · Dec 2026</span>
+              <a class="chip" href="https://meetings-archive.aps.org/smt/2026/apr-p89/4/" target="_blank" rel="noopener">APS 2026 abstract<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <!-- TODO: link the thesis PDF (e.g. assets/senior-thesis.pdf) -->
+              <span class="chip todo">Thesis PDF · add</span>
+            </div>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 360 222" role="img" aria-labelledby="figC-t">
+              <title id="figC-t">Schematic spectrum of produced particles. A smooth flat-space curve and discrete closed-universe points that agree at short wavelengths and deviate at the longest wavelengths.</title>
+              <line x1="44" y1="184" x2="348" y2="184" class="svg-muted" stroke-width="1"/>
+              <line x1="44" y1="20" x2="44" y2="184" class="svg-muted" stroke-width="1"/>
+              <path d="M44.0 184.0 L50.2 183.8 L56.5 182.7 L62.8 180.2 L69.0 176.1 L75.2 170.4 L81.5 163.3 L87.8 155.0 L94.0 145.7 L100.2 135.9 L106.5 125.8 L112.8 115.6 L119.0 105.7 L125.2 96.1 L131.5 87.1 L137.8 78.9 L144.0 71.4 L150.2 64.8 L156.5 59.1 L162.8 54.4 L169.0 50.6 L175.2 47.7 L181.5 45.7 L187.8 44.6 L194.0 44.2 L200.2 44.6 L206.5 45.6 L212.8 47.2 L219.0 49.3 L225.2 52.0 L231.5 55.0 L237.8 58.4 L244.0 62.1 L250.2 66.0 L256.5 70.1 L262.8 74.4 L269.0 78.7 L275.2 83.1 L281.5 87.6 L287.8 92.0 L294.0 96.4 L300.2 100.8 L306.5 105.0 L312.8 109.2 L319.0 113.3 L325.2 117.2 L331.5 121.1 L337.8 124.8 L344.0 128.3" class="svg-muted" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <g class="svg-accent" stroke-width="1.6">
+                <line x1="69" y1="184" x2="69" y2="152.5"/><line x1="94" y1="184" x2="94" y2="166.8"/><line x1="119" y1="184" x2="119" y2="82.2"/>
+                <line x1="144" y1="184" x2="144" y2="80.4"/><line x1="169" y1="184" x2="169" y2="46.6"/><line x1="194" y1="184" x2="194" y2="44.2"/>
+                <line x1="219" y1="184" x2="219" y2="49.3"/><line x1="244" y1="184" x2="244" y2="62.1"/><line x1="269" y1="184" x2="269" y2="78.7"/>
+                <line x1="294" y1="184" x2="294" y2="96.4"/><line x1="319" y1="184" x2="319" y2="113.3"/><line x1="344" y1="184" x2="344" y2="128.3"/>
+              </g>
+              <g class="svg-fill-accent">
+                <circle cx="69" cy="152.5" r="3"/><circle cx="94" cy="166.8" r="3"/><circle cx="119" cy="82.2" r="3"/><circle cx="144" cy="80.4" r="3"/>
+                <circle cx="169" cy="46.6" r="3"/><circle cx="194" cy="44.2" r="3"/><circle cx="219" cy="49.3" r="3"/><circle cx="244" cy="62.1" r="3"/>
+                <circle cx="269" cy="78.7" r="3"/><circle cx="294" cy="96.4" r="3"/><circle cx="319" cy="113.3" r="3"/><circle cx="344" cy="128.3" r="3"/>
+              </g>
+              <path d="M72 72 C 72 100, 78 124, 81 142" class="svg-warm" stroke-width="1.2"/>
+              <text x="50" y="66" class="svg-text" style="fill: var(--warm-ink)">longest modes</text>
+              <line x1="230" y1="24" x2="250" y2="24" class="svg-muted" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <text x="256" y="28" class="svg-text">flat space</text>
+              <circle cx="240" cy="40" r="3" class="svg-fill-accent"/>
+              <text x="256" y="44" class="svg-text">closed, S³</text>
+              <text x="196" y="206" text-anchor="middle" class="svg-text">wavenumber k · mode number n →</text>
+              <text x="0" y="0" transform="translate(30 102) rotate(-90)" text-anchor="middle" class="svg-text">particles per mode</text>
+            </svg>
+            <figcaption>Schematic, not data. In a closed universe the modes are discrete; the shortest wavelengths line up with the flat-space curve.</figcaption>
+          </figure>
+        </article>
+
+        <article class="thread">
+          <div class="thread-text">
+            <h3>Paraparticles: dark-matter bounds and an SYK model</h3>
+            <p class="meta">Aug 2025 – present · with Kaden Hazzard and Andrew Long, Rice · CREST Research Fellowship</p>
+            <p class="summary">Paraparticles obey exchange statistics beyond bosons and fermions. I generalized the Tremaine–Gunn bound on fermionic dark matter to paraparticles with a finite occupation limit per state, and worked out the thermodynamics of ideal paraparticle gases by counting the states each exchange rule allows.</p>
+            <ul class="points">
+              <li>At fixed halo properties the minimum dark-matter mass falls as the inverse fourth root of the occupation limit.</li>
+              <li>A three-dimensional gas with mixed exchange statistics condenses at a temperature 15.7% lower than a single-component Bose gas with the same particle mass and density.</li>
+              <li>In progress with Kaden Hazzard: a quartic paraparticle Sachdev–Ye–Kitaev model, and an observable that could single out paraparticles.</li>
+            </ul>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 360 214" role="img" aria-labelledby="figD-t">
+              <title id="figD-t">Log–log plot: the minimum dark-matter mass falls as p to the minus one quarter, starting from the fermion bound at p equals 1.</title>
+              <text x="48" y="34" class="svg-math svg-big">m<tspan dy="5" font-size="13" font-style="normal">min</tspan><tspan dy="-5"> ∝ p</tspan><tspan dy="-11" font-size="14">−1/4</tspan></text>
+              <line x1="48" y1="62" x2="48" y2="178" class="svg-muted" stroke-width="1"/>
+              <line x1="48" y1="178" x2="336" y2="178" class="svg-muted" stroke-width="1"/>
+              <line x1="48" y1="72" x2="336" y2="72" class="svg-rule" stroke-width="1" stroke-dasharray="3 3"/>
+              <g class="svg-muted" stroke-width="1">
+                <line x1="118" y1="178" x2="118" y2="182"/><line x1="188" y1="178" x2="188" y2="182"/><line x1="258" y1="178" x2="258" y2="182"/><line x1="328" y1="178" x2="328" y2="182"/>
+              </g>
+              <text x="48" y="194" text-anchor="middle" class="svg-text">1</text>
+              <text x="118" y="194" text-anchor="middle" class="svg-text">10</text>
+              <text x="188" y="194" text-anchor="middle" class="svg-text">10²</text>
+              <text x="258" y="194" text-anchor="middle" class="svg-text">10³</text>
+              <text x="328" y="194" text-anchor="middle" class="svg-text">10⁴</text>
+              <text x="40" y="76" text-anchor="end" class="svg-text">1</text>
+              <text x="40" y="176" text-anchor="end" class="svg-text">0.1</text>
+              <line x1="48" y1="72" x2="328" y2="172" class="svg-accent" stroke-width="2"/>
+              <circle cx="48" cy="72" r="4.5" class="svg-fill-warm"/>
+              <text x="58" y="64" class="svg-text" style="fill: var(--warm-ink)">fermions, p = 1</text>
+              <text x="188" y="210" text-anchor="middle" class="svg-text">occupation limit per state, p</text>
+            </svg>
+            <figcaption>The bound relative to the fermion case. Bosons, with no occupation limit, give no bound.</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="earlier">
+        <h3>Earlier projects</h3>
+        <p>Where I learned to compute and to build: numerics, simulations and detectors.</p>
+        <div class="cards-2">
+          <div class="mini">
+            <h4>Simulating the HaPPY code</h4>
+            <p class="meta">Jan – May 2025 · Computational Physics, PHYS 416</p>
+            <p>Simulated the HaPPY holographic code, five-qubit perfect tensors on a hyperbolic tiling, with Qiskit, NumPy and TensorNetwork. Checked the entanglement structure against minimal cuts and Ryu–Takayanagi, and tested complementary recovery after boundary erasures.</p>
+            <div class="links">
+              <a class="chip" href="https://docs.google.com/presentation/d/1tPYVVkrFsoTFPwa4zfPSMvucOGgrxVOaFNUicYkDE0A/edit?usp=sharing" target="_blank" rel="noopener">Slides<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <!-- TODO: GitHub repository for the HaPPY code simulation -->
+              <span class="chip todo">Code · add GitHub link</span>
+            </div>
+          </div>
+          <div class="mini">
+            <h4>Hawking radiation as tunneling</h4>
+            <p class="meta">Oct – Dec 2024 · independent project · SER Fellowship</p>
+            <p>Following Wilczek, I treated the horizon as a step-like potential and solved the Klein–Gordon equation in Schwarzschild with a finite-difference solver, ingoing and outgoing boundary conditions, and per-frequency normalization. The transmitted flux reproduces the thermal Hawking spectrum.</p>
+            <div class="links">
+              <a class="chip" href="https://docs.google.com/presentation/d/1bDR9leqi6yKv-GbvUPNxFF5qymaZkGxgLAZpSyPX9NU/edit?usp=sharing" target="_blank" rel="noopener">Slides<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <!-- TODO: GitHub repository for the Klein–Gordon solver -->
+              <span class="chip todo">Code · add GitHub link</span>
+            </div>
+          </div>
+          <div class="mini">
+            <h4>A quantum Glauber model</h4>
+            <p class="meta">May – Aug 2024 · RHIC/STAR with Frank Geurts · SURF</p>
+            <p>Built optical and Monte Carlo Glauber models in Mathematica, ROOT and C++, then a quantum Monte Carlo variant with deformed nuclear densities, center-of-mass corrections and short-range interactions, benchmarked against RHIC/STAR baselines.</p>
+            <div class="links">
+              <a class="chip" href="https://docs.google.com/presentation/d/1cuPMd0ZW7kvaduJ6bhQb0fnbQSzYFs09maYygp-_nOo/edit?usp=sharing" target="_blank" rel="noopener">Slides<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+          <div class="mini">
+            <h4>A permanent muon detector</h4>
+            <p class="meta">Aug 2023 – Apr 2024 · Bonner Nuclear Lab with Frank Geurts</p>
+            <p>Designed and built four cosmic-ray detector units, the largest 8 × 6 × 2 ft, with scintillators, photodetectors and readout electronics, then tracked down temperature, humidity and RF interference to get stable long-term muon data.</p>
+            <div class="links">
+              <a class="chip" href="https://docs.google.com/presentation/d/1lr5vmV_65fwerFXTeGpR1e9aI8Arg-8N0rsIs4M3zEc/edit?usp=sharing" target="_blank" rel="noopener">Slides<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="chip" href="https://drive.google.com/file/d/1cnNkkO4_Mx8WVSfPO7tc1zlEdjAA4o6g/view?usp=sharing" target="_blank" rel="noopener">2024 presentation<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAPERS ================= -->
+<section class="section" id="papers" aria-labelledby="papers-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="papers-h">Papers</h2>
+      <p>Preprints, manuscripts in preparation, and my senior thesis.</p>
+    </header>
+    <div class="section-body">
+      <h3 class="subhead">Preprints</h3>
+      <ol class="refs">
+        <li class="ref">
+          <span class="ref-num">[1]</span>
+          <div>
+            <p class="ref-title">A Holographic Open Quantum System</p>
+            <p class="ref-authors"><strong>I. Quiroz Vargas</strong> and M. Youssef</p>
+            <p class="ref-pub">arXiv:2609.28644 [hep-th], cross-listed to gr-qc · Sept 2026 · UT-WI-31-2026 · 64 pp., 21 figs.</p>
+            <div class="links">
+              <a class="chip" href="https://arxiv.org/abs/2609.28644" target="_blank" rel="noopener">Abstract<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="chip" href="https://arxiv.org/pdf/2609.28644" target="_blank" rel="noopener">PDF<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="chip" href="https://inspirehep.net/literature?q=arxiv%3A2609.28644" target="_blank" rel="noopener">INSPIRE<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <h3 class="subhead">In preparation</h3>
+      <ol class="refs" start="2">
+        <li class="ref">
+          <span class="ref-num">[2]</span>
+          <div>
+            <p class="ref-title">Scaling Down, Heating Up: Atlas of Conformal Baths and Open Holography</p>
+            <p class="ref-pub">Preprint planned for November 2026 · with Andreas Karch's group, UT Austin</p>
+          </div>
+        </li>
+        <li class="ref">
+          <span class="ref-num">[3]</span>
+          <div>
+            <p class="ref-title">Cosmological Gravitational Particle Production in a Closed Universe</p>
+            <p class="ref-pub">Preprint planned for December 2026</p>
+          </div>
+        </li>
+      </ol>
+      <h3 class="subhead">Thesis</h3>
+      <ol class="refs">
+        <li class="ref">
+          <span class="ref-num">B.S.</span>
+          <div>
+            <p class="ref-title">Curvature Effects in Cosmological Gravitational Particle Production</p>
+            <p class="ref-pub">Senior thesis, Rice University · advisor Andrew Long · defended April 2026 · Distinction in Research</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TALKS ================= -->
+<section class="section" id="talks" aria-labelledby="talks-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="talks-h">Talks</h2>
+      <p>Research talks, review talks, and the meetings I've attended.</p>
+    </header>
+    <div class="section-body">
+      <h3 class="subhead">Research talks</h3>
+      <ol class="talks">
+        <li class="talk">
+          <p class="talk-title">A Holographic Open Quantum System: Quasinormal Modes for AdS–BTZ, BTZ–BTZ and a Non-perturbative Dissipation–Transmission Equation for AdS–BTZ</p>
+          <ul class="venues">
+            <li><time datetime="2027-04">Apr 2027</time><span><span class="tag warm">Submitted</span>Oral abstract, APS Global Physics Summit 2027, Atlanta · <a href="https://www.aps.org/events/2027/summit" target="_blank" rel="noopener">event</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Open Holography: Quantifying Dissipation and Optical Depth Law</p>
+          <ul class="venues">
+            <li><time datetime="2026-09-17">Sep 17, 2026</time><span><span class="tag">Lightning</span>Gong Show, VII Siembra–HoLAGrav Young Frontiers Meeting, online · <a href="https://sites.google.com/view/viiyfm" target="_blank" rel="noopener">meeting</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Gravitational Dark Matter from Curved Spacetime: Cosmological Particle Production in Open and Closed Universes</p>
+          <ul class="venues">
+            <li><time datetime="2026-03-18">Mar 18, 2026</time><span><span class="tag">Oral</span>APS Global Physics Summit 2026, Denver · <a href="https://meetings-archive.aps.org/smt/2026/apr-p89/4/" target="_blank" rel="noopener">abstract</a></span></li>
+            <li><time datetime="2025-07-10">Jul 10, 2025</time><span><span class="tag">Journal club</span>Theoretical Astroparticle Physics Journal Club, Rice</span></li>
+            <li><time datetime="2025-05-29">May 29, 2025</time><span><span class="tag">Talk</span>Perimeter Institute PSI START Satellite Program, Bishop's University, Quebec</span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Could Gravitinos be Dark Matter? Gravitino Particle Production in the Early Universe</p>
+          <ul class="venues">
+            <li><time datetime="2025-11-25">Nov 25, 2025</time><span><span class="tag">Journal club</span>Theoretical Astroparticle Physics Journal Club, Rice</span></li>
+            <li><time datetime="2025-10-15">Oct 15, 2025</time><span><span class="tag">Seminar</span>Senior Thesis Seminar, Rice</span></li>
+            <li><time datetime="2025-10-13">Oct 13, 2025</time><span><span class="tag">Fire slide</span>TACOS 2025, Sam Houston State University, Huntsville</span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Simulation of Holographic Quantum Error Correcting Code (HaPPY Code)</p>
+          <ul class="venues">
+            <li><time datetime="2025-04-18">Apr 18, 2025</time><span><span class="tag">Class talk</span>Computational Physics (PHYS 416), Rice · <a href="https://docs.google.com/presentation/d/1tPYVVkrFsoTFPwa4zfPSMvucOGgrxVOaFNUicYkDE0A/edit?usp=sharing" target="_blank" rel="noopener">slides</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Why Black Holes Aren't Completely Black: A Journey into Quantum Wave Tunneling and Hawking Radiation</p>
+          <ul class="venues">
+            <li><time datetime="2025-04-16">Apr 16, 2025</time><span><span class="tag">Symposium</span>Rice Natural Sciences Symposium · <a href="https://docs.google.com/presentation/d/1bDR9leqi6yKv-GbvUPNxFF5qymaZkGxgLAZpSyPX9NU/edit?usp=sharing" target="_blank" rel="noopener">slides</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Muon in Motion! Permanent Muon Detector and Muon Clock Watch</p>
+          <ul class="venues">
+            <li><time datetime="2025-04-16">Apr 16, 2025</time><span><span class="tag">Symposium</span>Rice Natural Sciences Symposium · <a href="https://docs.google.com/presentation/d/1lr5vmV_65fwerFXTeGpR1e9aI8Arg-8N0rsIs4M3zEc/edit?usp=sharing" target="_blank" rel="noopener">slides</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Quantum Glauber Model: Shaping the Future of Heavy Ion Collisions</p>
+          <ul class="venues">
+            <li><time datetime="2024-07-31">Jul 31, 2024</time><span><span class="tag">Symposium</span>Rice Summer Undergraduate Research Symposium · <a href="https://docs.google.com/presentation/d/1cuPMd0ZW7kvaduJ6bhQb0fnbQSzYFs09maYygp-_nOo/edit?usp=sharing" target="_blank" rel="noopener">slides</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Characterization of Muon Cosmic Ray Detectors</p>
+          <ul class="venues">
+            <li><time datetime="2024-04-11">Apr 11, 2024</time><span><span class="tag">Symposium</span>Rice Natural Sciences Symposium · <a href="https://drive.google.com/file/d/1cnNkkO4_Mx8WVSfPO7tc1zlEdjAA4o6g/view?usp=sharing" target="_blank" rel="noopener">file</a></span></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Review and outreach talks</h3>
+      <ol class="talks">
+        <li class="talk">
+          <p class="talk-title">No Global Symmetries in Quantum Gravity: A review of Harlow and Ooguri's paper</p>
+          <ul class="venues">
+            <li><time datetime="2025-08-09">Aug 9, 2025</time><span><span class="tag">Review</span>Petnica Summer Institute Symposium, Valjevo, Serbia · <a href="https://drive.google.com/file/d/1xdTRzZoCOnWXj5BUOlRkFZonOY8vi4KX/view?usp=sharing" target="_blank" rel="noopener">slides</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Dark Bubble Cosmology and The Equivalence Principle</p>
+          <ul class="venues">
+            <li><time datetime="2025-06-10">Jun 10, 2025</time><span><span class="tag">Journal club</span>Theoretical Astroparticle Physics Journal Club, Rice · <a href="https://inspirehep.net/literature/2942861" target="_blank" rel="noopener">paper</a></span></li>
+          </ul>
+        </li>
+        <li class="talk">
+          <p class="talk-title">Cosmic Ray Particle Detectors and Muon Clock Watch</p>
+          <ul class="venues">
+            <li><time datetime="2025-04-18">Apr 18, 2025</time><span><span class="tag">Showcase</span>Vertical Integrated Projects Showcase, Rice</span></li>
+          </ul>
+        </li>
+      </ol>
+
+      <p class="attended"><strong>Meetings attended:</strong> TACOS 2026, Texas A&amp;M (Oct 2026) · VII Siembra–HoLAGrav Young Frontiers Meeting (Sept 2026) · APS Global Physics Summit, Denver (Mar 2026) · APS Annual Leadership Meeting, Washington DC (Feb 2026) · TACOS 2025, Sam Houston State (Oct 2025) · Rice Natural Sciences Symposium (2024, 2025) · Rice Summer Research Symposium (2024).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING ================= -->
+<section class="section" id="teaching" aria-labelledby="teaching-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="teaching-h">Teaching &amp; community</h2>
+      <p>Courses I designed and taught, and the communities I help run.</p>
+    </header>
+    <div class="section-body">
+      <div class="courses">
+        <article class="course">
+          <p class="term"><span>Spring 2026 · COLL 166</span><span>Course instructor</span></p>
+          <h3>An Introduction to String Theory</h3>
+          <p>A full-semester course of 12 lectures: classical and relativistic strings, quantization of open and closed strings, D-branes and black-hole thermodynamics, built on the first thirteen chapters of Zwiebach's <i>A First Course in String Theory</i> and on Polchinski's Volume 1. I wrote lecture notes, recorded video lectures, set problem sets every two weeks and held weekly office hours.</p>
+          <p>For the final lecture, Barton Zwiebach joined the class to introduce string field theory.</p>
+          <div class="links">
+            <a class="chip" href="https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=COURSE&amp;p_term=202620&amp;p_crn=25864" target="_blank" rel="noopener">Course listing<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <!-- TODO: link to the Chico Ciencia YouTube channel and the lecture notes -->
+            <span class="chip todo">Videos · Chico Ciencia</span>
+            <span class="chip todo">Lecture notes · add PDF</span>
+          </div>
+        </article>
+        <article class="course">
+          <p class="term"><span>Spring 2027 · COLL 166</span><span>Course instructor · scheduled</span></p>
+          <h3>Quantum Gravity</h3>
+          <p>A 14-week course for physics juniors, seniors and motivated sophomores, adapted from Hong Liu's MIT graduate lectures on string theory and holography. The exercises start with string modes as harmonic oscillators and end with the AdS/CFT relation between a bulk scalar's mass and a boundary operator's scaling dimension:</p>
+          <p class="formula"><i>m</i><sup>2</sup><i>L</i><sup>2</sup> = Δ(Δ − <i>d</i>)<small>where the course ends up</small></p>
+          <div class="links">
+            <a class="chip" href="https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=COURSE&amp;p_term=202720&amp;p_crn=26924" target="_blank" rel="noopener">Course listing<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <span class="chip todo">Notes and videos · add</span>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead">Also teaching</h3>
+      <ul class="roles">
+        <li class="role">
+          <h4>Grading assistant, Honors Mechanics (PHYS 111)</h4>
+          <span class="when">Fall 2024</span>
+          <p>Graded weekly homework and exams for more than 60 physics majors, and wrote reports for the instructor on performance trends and common misconceptions.</p>
+        </li>
+      </ul>
+
+      <h3 class="subhead">Community and mentoring</h3>
+      <ul class="roles">
+        <li class="role">
+          <h4>President, Society of Physics and Astronomy Students</h4>
+          <span class="when">2025–2026</span>
+          <p>Led Rice's undergraduate physics society of more than 150 members. Founded the Grad-Buddy program, which pairs undergraduates with graduate-student mentors, ran weekly Physics Nights for peer tutoring (about 20 students a session), and raised annual funding by 50%.</p>
+        </li>
+        <li class="role">
+          <h4>APS Student Ambassador, Rice University</h4>
+          <span class="when">2025–2027 · two terms</span>
+          <p>Ran the APS @ Rice introduction session for more than 50 students and an APS Pizza &amp; Info night for more than 30, covering fellowships, mentoring and conferences.</p>
+          <div class="links"><a class="chip" href="https://www.aps.org/membership/student-ambassadors/student-ambassador-cohort" target="_blank" rel="noopener">Ambassador cohort<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="role">
+          <h4>Physics in Bolivia</h4>
+          <span class="when">PhD years</span>
+          <p>Through the SUDAMERICANA Doctoral Fellowship I've committed to give theoretical-physics seminars at Bolivian universities and to mentor students in Bolivia during my PhD.</p>
+        </li>
+        <li class="role">
+          <h4>Orientation Week Advisor and Jones College Senator</h4>
+          <span class="when">2024–2025</span>
+          <p>Mentored a group of ten first-year students through O-Week and the year that followed. In the Student Association Senate I pushed for wider class-recording access and a central course database.</p>
+        </li>
+        <li class="role">
+          <h4>Mentored by</h4>
+          <span class="when">2025–present</span>
+          <p>ICTP Strings Mentoring Program, with José Calderón-Infante (Caltech), and MIT PhysGAAP, with Amanda Peake (MIT). Both shaped how I mentor others.</p>
+          <div class="links"><a class="chip" href="https://sites.google.com/view/mentoring-program-string-th/home" target="_blank" rel="noopener">Strings Mentoring Program<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="role">
+          <h4>In the press</h4>
+          <span class="when">May 2025</span>
+          <p>Bishop's University profiled me as a top-10 student in the Perimeter Institute START Satellite Program.</p>
+          <div class="links">
+            <a class="chip" href="https://www.ubishops.ca/meet-ignacio-quiroz-vargas-top-10-student-in-the-perimeter-institute-start-satellite-program-at-bishops-university/" target="_blank" rel="noopener">Interview<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="chip" href="https://www.linkedin.com/posts/bishop-s-university-research-and-graduate-studies-b2110a2b7_startsatelliteprogram-psi2025-theoriticalphysics-activity-7331326717975814147-1_vu/" target="_blank" rel="noopener">Announcement<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCHOOLS & HONORS ================= -->
+<section class="section" id="training" aria-labelledby="training-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="training-h">Schools &amp; honors</h2>
+      <p>Summer schools, fellowships and awards.</p>
+    </header>
+    <div class="section-body two-col">
+      <div>
+        <h3 class="subhead">Schools and programs</h3>
+        <div class="school">
+          <h4>Petnica Summer Institute: Quantum Gravity and Quantum Chaos</h4>
+          <p class="meta">Aug 1–11, 2026 · Petnica Science Center, Valjevo, Serbia</p>
+          <p>The only undergraduate among about 30 master's and PhD students. Random matrix theory, black-hole chaos, JT gravity and SYK, and Liouville quantum gravity; scrambling through shock waves in the bulk and out-of-time-order correlators on the boundary. I presented my open-holography work.</p>
+        </div>
+        <div class="school">
+          <h4>Petnica Summer Institute: String Theory</h4>
+          <p class="meta">Jul 31 – Aug 10, 2025 · Valjevo, Serbia</p>
+          <p>The only undergraduate among about 30 participants. Conformal field theory, supersymmetry, superstrings, AdS/CFT and black holes in string theory. My final talk reviewed Harlow and Ooguri's “No Global Symmetries in Quantum Gravity”.</p>
+        </div>
+        <div class="school">
+          <h4>Perimeter Institute PSI START Satellite Program</h4>
+          <p class="meta">May – June 2025 · Bishop's University, Quebec</p>
+          <p>One of three international students in a fully funded two-week program: Lie algebras for quantum field theory, tensor networks, cosmic structure formation, and matrix product states for the transverse-field Ising model.</p>
+        </div>
+        <div class="school">
+          <h4>DUNE-TECH Neutrino Physics Bootcamp</h4>
+          <p class="meta">June 9–13, 2025 · DOE and DUNE Collaboration, Rice</p>
+          <p>Neutrino production, oscillations and detection, with modules on detector simulation, machine learning and quantum computing.</p>
+        </div>
+        <div class="school">
+          <h4>Journal clubs</h4>
+          <p>String Theory and Quantum Chaos &amp; Quantum Information journal clubs, UT Austin (summer 2026). Theoretical Astroparticle Physics journal club, Rice (2024–present). Heavy-ion journal club, Rice (2023–2024).</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="subhead">Honors</h3>
+        <ul class="honors">
+          <li class="year-group">
+            <span class="year">2026</span>
+            <ul>
+              <li><strong>Distinction in Research in Physics and Astronomy</strong>, Rice, selected by a faculty committee.</li>
+            </ul>
+          </li>
+          <li class="year-group">
+            <span class="year">2025</span>
+            <ul>
+              <li><strong>SUDAMERICANA Doctoral Fellowship</strong>: $50,000 toward doctoral study, with a commitment to teach and mentor in Bolivia.</li>
+              <li><strong>APS Global Physics Summit Travel Award</strong> and <strong>APS Annual Leadership Meeting Travel Award</strong>, both for 2026.</li>
+              <li><strong>Curious Cat Award</strong>, TACOS 2025, for asking the most questions during the symposium.</li>
+              <li><strong>Spaceport America Cup, 1st place</strong>, 30K SRAD Hybrid category, with Rice Eclipse (also in 2024).</li>
+              <li><strong>CREST Research Scholars Fellowship</strong>, Rice, 2025–2026.</li>
+            </ul>
+          </li>
+          <li class="year-group">
+            <span class="year">2024</span>
+            <ul>
+              <li><strong>Bishnoi Sustaining Excellence in Research Fellowship</strong>, Rice, 2024–2025.</li>
+              <li><strong>Rice Summer Undergraduate Research Fellowship</strong> for the quantum Glauber model.</li>
+              <li><strong>Jonesian of the Year</strong>, Jones College, by student vote.</li>
+              <li><strong>NASA Jet Propulsion Laboratory externship</strong>, one of three undergraduates selected.</li>
+            </ul>
+          </li>
+          <li class="year-group">
+            <span class="year">2023</span>
+            <ul>
+              <li><strong>Full-tuition scholarship</strong>, Rice University, for four years.</li>
+            </ul>
+          </li>
+          <li class="year-group">
+            <span class="year">2022</span>
+            <ul>
+              <li><strong>Gold medals</strong> in Bolivia's national physics, chemistry and computer science olympiads.</li>
+              <li><strong>First place</strong>, International Mathematics League, Mexico.</li>
+              <li><strong>Asteroid discovery</strong> in a NASA–Bolivia search competition.</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="coursework"><strong>Graduate coursework:</strong> Quantum Field Theory (PHYS 622), Advanced Quantum Field Theory (PHYS 600), and General Relativity and Statistical Physics (audited). Also Calculus on Manifolds, Statistical &amp; Thermal Physics and Computational Physics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGINEERING ================= -->
+<section class="section" id="engineering" aria-labelledby="engineering-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="engineering-h">Engineering</h2>
+      <p>My second degree, and the other way I like to think.</p>
+    </header>
+    <div class="section-body">
+      <p class="intro">Leading robotics and rocketry teams taught me to break a hard problem into pieces a group can build, test and fix. I bring the same habit to theory.</p>
+
+      <h3 class="subhead">Teams</h3>
+      <div class="eng-grid">
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-rocket"/></svg><span class="ph">Photo coming soon</span><!-- TODO(photo): <img src="assets/eclipse.jpg" alt="..."> --></div>
+          <div class="eng-body">
+            <h4>Rice Eclipse Rocketry</h4>
+            <p class="meta">Flight Computer Team Lead · Aug 2023 – Aug 2025</p>
+            <span class="award">Spaceport America Cup · 1st place, 2024 &amp; 2025</span>
+            <p>Designed the RADAR flight computer, from Arduino and Raspberry Pi prototypes to a production PCB, for real-time data acquisition and rocket control. Built and tested subsystems of the Titan hybrid motor, and ran hands-on workshops for new members.</p>
+            <div class="tags"><span>Arduino</span><span>Raspberry Pi</span><span>PCB design</span><span>Hybrid propulsion</span></div>
+          </div>
+        </article>
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-leg"/></svg><span class="ph">Photo coming soon</span><!-- TODO(photo) --></div>
+          <div class="eng-body">
+            <h4>Rice Robotics Club</h4>
+            <p class="meta">Chief Engineer · Dec 2023 – Aug 2025</p>
+            <p>Grew membership by 500% with new Rovers and Mentorship divisions and $15,000 in new sponsorship. Built a jumping cat robot with torsion-spring legs, a lunar-rover arm with a crater drill and water sensors, and mentored a BattleBots team to 4th place in Texas.</p>
+            <div class="tags"><span>Gazebo</span><span>Webots</span><span>CAN bus</span><span>RealSense / LIDAR</span></div>
+          </div>
+        </article>
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-fish"/></svg><span class="ph">Photo coming soon</span><!-- TODO(photo) --></div>
+          <div class="eng-body">
+            <h4>Filter Fish</h4>
+            <p class="meta">Senior design · Fall 2026 – present</p>
+            <p>An autonomous underwater robot that filters pools. I work on navigation, with camera-based ArUco marker detection feeding position estimates to an onboard Raspberry Pi, and on the Arduino motor control for a syringe ballast.</p>
+            <div class="tags"><span>OpenCV / ArUco</span><span>Raspberry Pi</span><span>Arduino</span></div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead">Projects</h3>
+      <div class="eng-grid two">
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-arm"/></svg><span class="ph">Photo coming soon</span></div>
+          <div class="eng-body">
+            <h4>Gesture-based robotic arm</h4>
+            <p class="meta">Jan – May 2025</p>
+            <p>A robotic arm driven by a glove with embedded sensors, with real-time sensor interfacing, data processing and motor control.</p>
+            <div class="tags"><span>Sensors</span><span>Embedded control</span><span>Motor control</span></div>
+          </div>
+        </article>
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-projector"/></svg><span class="ph">Photo coming soon</span></div>
+          <div class="eng-body">
+            <h4>Controllable holographic projector</h4>
+            <p class="meta">ELEC 364 final project · Jan – May 2025</p>
+            <p>A display that uses light interference in a gas medium, controlled by sensors, plus a portable 6 × 3 × 3 ft projection screen with integrated lighting for video and image display.</p>
+            <div class="tags"><span>Photonics</span><span>Sensors</span><span>Fabrication</span></div>
+          </div>
+        </article>
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-vr"/></svg><span class="ph">Photo coming soon</span></div>
+          <div class="eng-body">
+            <h4>Five Nights at Brainrot</h4>
+            <p class="meta">VR game · ELEC 328 · Oct 2026</p>
+            <p>A virtual-reality game in Unity. I designed six enemy behaviors, security-camera and flashlight mechanics, and a shader that reveals hidden textures inside the flashlight beam, tested in Rice's Reality Roost.</p>
+            <div class="tags"><span>Unity</span><span>C#</span><span>Shaders</span><span>VR</span></div>
+          </div>
+        </article>
+        <article class="eng-card">
+          <div class="plate"><svg aria-hidden="true"><use href="#i-wave"/></svg><span class="ph">Photo coming soon</span></div>
+          <div class="eng-body">
+            <h4>Capybara Carol echo system</h4>
+            <p class="meta">Nov – Dec 2024</p>
+            <p>A sound-processing circuit that captures, processes and replays audio, inside a capybara-shaped enclosure. PCB layout in KiCad, circuit simulation in LTspice and the enclosure in SolidWorks.</p>
+            <div class="tags"><span>KiCad</span><span>LTspice</span><span>SolidWorks</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="toolbox">
+        <p><b>Software</b>Mathematica, Python, C++, MATLAB, Java, Kotlin, LabVIEW, ROS2, ROOT, PyTorch, TensorFlow, Qiskit, HTML/CSS/JavaScript</p>
+        <p><b>Hardware</b>Arduino, Raspberry Pi, KiCad, LTspice, SolidWorks (CSWP), 3D printing, CNC mill, water jet, laser cutting</p>
+        <p><b>Showcases</b>Oshman Engineering Design Showcase 2024 and 2025: Robotic Jumping Cat, Cat Jumping Leg, and Lunar Autonomous Craft for Exploration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEYOND PHYSICS ================= -->
+<section class="section" id="life" aria-labelledby="life-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="life-h">Beyond physics</h2>
+      <p>Endurance sport, where I'm from, and what I do off the clock.</p>
+    </header>
+    <div class="section-body">
+      <article class="race">
+        <div class="race-head">
+          <h3>Road to 70.3</h3>
+          <span class="when">Spring 2027</span>
+        </div>
+        <p>Next semester I'm racing my first half Ironman: 113&nbsp;km of swimming, cycling and running in one day.</p>
+        <div class="course-bar" role="img" aria-label="Course to scale: swim 1.9 km, bike 90 km, run 21.1 km">
+          <span class="seg-swim"></span><span class="seg-bike"></span><span class="seg-run"></span>
+        </div>
+        <div class="course-scale"><span>0 km</span><span>113 km (70.3 mi)</span></div>
+        <div class="legs">
+          <div class="leg"><p class="what">Swim</p><p class="dist">1.9 km</p><p>76 lengths of a 25 m pool</p></div>
+          <div class="leg bike"><p class="what">Bike</p><p class="dist">90 km</p><p>About 56 miles in the saddle</p></div>
+          <div class="leg run"><p class="what">Run</p><p class="dist">21.1 km</p><p>A half marathon to finish</p></div>
+        </div>
+        <div class="links">
+          <!-- TODO: race name and date, and a link to a training log (e.g. Strava) -->
+          <span class="chip todo">Race and date · add</span>
+          <span class="chip todo">Training log · add link</span>
+        </div>
+      </article>
+
+      <div class="life-grid">
+        <article class="life-card">
+          <h3>From La Paz</h3>
+          <p>I grew up in La Paz, Bolivia, at 3,640 m, where my grandfather and father got me hooked on science. In 2022 I won gold medals in Bolivia's national physics, chemistry and computer science olympiads and discovered an asteroid in a NASA–Bolivia search competition. In high school I started a program that brings school supplies to under-resourced schools; students at my school still run it.</p>
+          <ul class="pill-list" aria-label="Languages">
+            <li>Spanish · native</li><li>English</li><li>Japanese · intermediate</li><li>German · beginner</li>
+          </ul>
+        </article>
+        <article class="life-card">
+          <h3>Off the clock</h3>
+          <p>A few things I do outside physics and engineering.</p>
+          <!-- TODO: check this list; edit freely -->
+          <ul class="pill-list">
+            <li>Triathlon training</li><li>Salsa &amp; tango</li><li>Disc sports</li><li>Digital photography</li><li>Theatre production</li><li>Lecture videos on YouTube</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="photos">
+        <!-- TODO(photo): replace each slot's text with <img src="assets/..." alt="..."> -->
+        <div class="photo-slot">Photo slot<br>Race day</div>
+        <div class="photo-slot">Photo slot<br>Spaceport America Cup</div>
+        <div class="photo-slot">Photo slot<br>La Paz, Bolivia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section-grid">
+    <header class="section-head">
+      <h2 id="contact-h">Contact</h2>
+      <p>Houston, Texas.</p>
+    </header>
+    <div class="section-body">
+      <p class="contact-lede">Email is the best way to reach me. I'm always happy to talk about physics, teaching, or any project on this page.</p>
+      <div class="email-row">
+        <span class="email" id="emailText">iaq1@rice.edu</span>
+        <button class="btn btn-small" id="copyEmail" type="button">Copy address</button>
+        <a class="btn btn-small" href="mailto:iaq1@rice.edu"><svg aria-hidden="true"><use href="#i-mail"/></svg>Write an email</a>
+      </div>
+      <div class="links contact-links">
+        <a class="chip" href="assets/Ignacio_Quiroz_Vargas_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="chip" href="https://www.linkedin.com/in/ignacio-quiroz-vargas-rice/" target="_blank" rel="noopener">LinkedIn<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="chip" href="https://arxiv.org/abs/2609.28644" target="_blank" rel="noopener">arXiv<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="chip" href="https://inspirehep.net/literature?q=arxiv%3A2609.28644" target="_blank" rel="noopener">INSPIRE-HEP<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <!-- TODO: GitHub, YouTube (Chico Ciencia), ORCID and Google Scholar -->
+        <span class="chip todo">GitHub · add</span>
+        <span class="chip todo">YouTube · add</span>
+        <span class="chip todo">ORCID · add</span>
+      </div>
+      <p class="contact-meta">Applying to PhD programs in high-energy theory for Fall 2027.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Ignacio Quiroz Vargas</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* ---------- theme toggle ---------- */
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  var toggle = document.getElementById('themeToggle');
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+  function syncToggle() {
+    var dark = currentTheme() === 'dark';
+    toggle.setAttribute('data-mode', dark ? 'dark' : 'light');
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+  toggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('iqv-theme', next); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', syncToggle);
+  new MutationObserver(syncToggle).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- active section in the nav ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var navScroller = document.querySelector('nav.sections');
+  function syncNavFade() {
+    if (!navScroller) return;
+    var more = navScroller.scrollLeft + navScroller.clientWidth < navScroller.scrollWidth - 4;
+    navScroller.classList.toggle('more', more);
+  }
+  if (navScroller) {
+    navScroller.addEventListener('scroll', syncNavFade, { passive: true });
+    window.addEventListener('resize', syncNavFade);
+    syncNavFade();
+  }
+  var byId = {};
+  navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (l) { l.classList.remove('active'); });
+        var a = byId[e.target.id];
+        if (!a) return;
+        a.classList.add('active');
+        if (navScroller && navScroller.scrollWidth > navScroller.clientWidth) {
+          navScroller.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: 'smooth' });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { secObs.observe(s); });
+  }
+
+  /* ---------- copy email ---------- */
+  var copyBtn = document.getElementById('copyEmail');
+  var emailEl = document.getElementById('emailText');
+  copyBtn.addEventListener('click', function () {
+    var text = emailEl.textContent.trim();
+    function selectFallback() {
+      var range = document.createRange();
+      range.selectNodeContents(emailEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copyBtn.textContent = 'Selected, press Ctrl/⌘ C';
+    }
+    var done = function () { copyBtn.textContent = 'Copied'; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, selectFallback);
+      } else { selectFallback(); }
+    } catch (e) { selectFallback(); }
+    setTimeout(function () { copyBtn.textContent = 'Copy address'; }, 2400);
+  });
+
+  /* ---------- the AdS disk ---------- */
+  var canvas = document.getElementById('ads');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var ellOut = document.getElementById('ellL');
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var TAU = Math.PI * 2, P = 5, Q = 4;
+
+  function circumcircle(p1, p2, p3) {
+    var ax = p1[0], ay = p1[1], bx = p2[0], by = p2[1], cx = p3[0], cy = p3[1];
+    var d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+    if (Math.abs(d) < 1e-12) return null;
+    var a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+    var ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+    var uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+    return { x: ux, y: uy, r: Math.hypot(ax - ux, ay - uy) };
+  }
+  /* The geodesic through a and b is the circle through a, b and the inversion of a in the unit circle. */
+  function geodesic(a, b) {
+    var a2 = a[0] * a[0] + a[1] * a[1];
+    if (a2 < 1e-12) { var b2 = b[0] * b[0] + b[1] * b[1]; return circumcircle(a, b, [b[0] / b2, b[1] / b2]); }
+    return circumcircle(a, b, [a[0] / a2, a[1] / a2]);
+  }
+  function reflect(z, g, a, b) {
+    if (g) {
+      var dx = z[0] - g.x, dy = z[1] - g.y, k = (g.r * g.r) / (dx * dx + dy * dy);
+      return [g.x + dx * k, g.y + dy * k];
+    }
+    var ux = b[0] - a[0], uy = b[1] - a[1], L = Math.hypot(ux, uy), nx = ux / L, ny = uy / L;
+    var px = z[0] - a[0], py = z[1] - a[1], dot = px * nx + py * ny;
+    return [a[0] + 2 * dot * nx - px, a[1] + 2 * dot * ny - py];
+  }
+  /* {5,4} tiling: central pentagon, then reflect across edges until the tiles are tiny. */
+  function buildTiling() {
+    var rho = Math.acosh(1 / (Math.tan(Math.PI / P) * Math.tan(Math.PI / Q)));
+    var r0 = Math.tanh(rho / 2), v0 = [];
+    for (var k = 0; k < P; k++) {
+      var t = -Math.PI / 2 + TAU * k / P;
+      v0.push([r0 * Math.cos(t), r0 * Math.sin(t)]);
+    }
+    var polys = [{ v: v0, c: [0, 0], parity: 0 }];
+    var seen = { '0,0': true }, queue = [polys[0]], qi = 0, MIN = 0.012;
+    while (qi < queue.length && polys.length < 4000) {
+      var poly = queue[qi++], v = poly.v, size = 0, i;
+      for (i = 0; i < P; i++) { var p1 = v[i], p2 = v[(i + 1) % P]; size = Math.max(size, Math.hypot(p1[0] - p2[0], p1[1] - p2[1])); }
+      if (size < MIN) continue;
+      for (i = 0; i < P; i++) {
+        var a = v[i], b = v[(i + 1) % P], g = geodesic(a, b);
+        var nc = reflect(poly.c, g, a, b), key = Math.round(nc[0] * 1e5) + ',' + Math.round(nc[1] * 1e5);
+        if (seen[key]) continue;
+        seen[key] = true;
+        var np = { v: v.map(function (z) { return reflect(z, g, a, b); }), c: nc, parity: poly.parity ^ 1 };
+        polys.push(np); queue.push(np);
+      }
+    }
+    var edges = [], eseen = {};
+    polys.forEach(function (p) {
+      for (var j = 0; j < P; j++) {
+        var a = p.v[j], b = p.v[(j + 1) % P];
+        var key = Math.round((a[0] + b[0]) * 5e4) + ',' + Math.round((a[1] + b[1]) * 5e4);
+        if (eseen[key]) continue;
+        eseen[key] = true;
+        edges.push({ a: a, b: b, s: Math.hypot(a[0] - b[0], a[1] - b[1]) });
+      }
+    });
+    return { polys: polys, edges: edges };
+  }
+  var tiling = buildTiling();
+
+  var size = 0, dpr = 1, C = 0, R = 0, colors = {};
+  var base = document.createElement('canvas'), bctx = base.getContext('2d');
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    ['--ink', '--muted', '--tile', '--tile-fill', '--accent', '--accent-soft', '--warm', '--surface'].forEach(function (n) {
+      colors[n] = cs.getPropertyValue(n).trim();
+    });
+  }
+  function px(z) { return [C + R * z[0], C + R * z[1]]; }
+  function edgeTo(c2d, a, b, move) {
+    var A = px(a), B = px(b), g = geodesic(a, b);
+    if (move) c2d.moveTo(A[0], A[1]);
+    if (!g || g.r > 60) { c2d.lineTo(B[0], B[1]); return; }
+    var gx = C + R * g.x, gy = C + R * g.y;
+    var t1 = Math.atan2(A[1] - gy, A[0] - gx), t2 = Math.atan2(B[1] - gy, B[0] - gx), d = t2 - t1;
+    while (d > Math.PI) d -= TAU;
+    while (d < -Math.PI) d += TAU;
+    c2d.arc(gx, gy, R * g.r, t1, t1 + d, d < 0);
+  }
+  function drawBase() {
+    base.width = Math.round(size * dpr);
+    base.height = Math.round(size * dpr);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.clearRect(0, 0, size, size);
+    bctx.beginPath();
+    bctx.arc(C, C, R, 0, TAU);
+    bctx.fillStyle = colors['--surface'];
+    bctx.fill();
+    bctx.save();
+    bctx.beginPath();
+    bctx.arc(C, C, R, 0, TAU);
+    bctx.clip();
+    bctx.beginPath();
+    tiling.polys.forEach(function (p) {
+      if (!p.parity) return;
+      for (var i = 0; i < P; i++) edgeTo(bctx, p.v[i], p.v[(i + 1) % P], i === 0);
+      bctx.closePath();
+    });
+    bctx.fillStyle = colors['--tile-fill'];
+    bctx.fill();
+    bctx.strokeStyle = colors['--tile'];
+    bctx.lineCap = 'round';
+    [[0.08, Infinity, 1.15, 1], [0.03, 0.08, 0.9, 0.8], [0, 0.03, 0.7, 0.55]].forEach(function (bk) {
+      bctx.beginPath();
+      tiling.edges.forEach(function (e) {
+        if (e.s < bk[0] || e.s >= bk[1] || e.s * R < 1.2) return;
+        edgeTo(bctx, e.a, e.b, true);
+      });
+      bctx.lineWidth = bk[2];
+      bctx.globalAlpha = bk[3];
+      bctx.stroke();
+    });
+    bctx.globalAlpha = 1;
+    bctx.restore();
+    bctx.beginPath();
+    bctx.arc(C, C, R, 0, TAU);
+    bctx.lineWidth = 1.5;
+    bctx.strokeStyle = colors['--ink'];
+    bctx.stroke();
+  }
+
+  var state = { phi: -Math.PI / 3, rho: 0.45 }, target = { phi: -Math.PI / 3, rho: 0.45 };
+  var pointerActive = false, visible = true, raf = 0, t0 = performance.now();
+
+  function wrapAngle(d) { while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d; }
+  /* Geodesic for the boundary interval centred at phi with half-width h: a circle orthogonal to the boundary. */
+  function geodesicArc(from, to, phi, h) {
+    var ch = Math.cos(h);
+    var fx = C + R * Math.cos(from), fy = C + R * Math.sin(from);
+    var tx = C + R * Math.cos(to), ty = C + R * Math.sin(to);
+    if (ch < 1e-3) { ctx.lineTo(tx, ty); return; }
+    var gx = C + R * Math.cos(phi) / ch, gy = C + R * Math.sin(phi) / ch;
+    var t1 = Math.atan2(fy - gy, fx - gx), t2 = Math.atan2(ty - gy, tx - gx), d = wrapAngle(t2 - t1);
+    ctx.arc(gx, gy, R * Math.tan(h), t1, t1 + d, d < 0);
+  }
+  function dot(x, y, r, color) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = color; ctx.fill(); }
+  function render() {
+    if (!size) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(base, 0, 0, size, size);
+    var phi = state.phi, rho = Math.min(0.94, Math.max(0.03, state.rho));
+    var h = Math.PI / 2 - 2 * Math.atan(rho);   // the geodesic's deepest point sits at radius rho
+    var a1 = phi - h, a2 = phi + h;
+
+    ctx.beginPath();
+    ctx.moveTo(C + R * Math.cos(a1), C + R * Math.sin(a1));
+    ctx.arc(C, C, R, a1, a2, false);
+    geodesicArc(a2, a1, phi, h);
+    ctx.closePath();
+    ctx.fillStyle = colors['--accent-soft'];
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(C + R * Math.cos(a1), C + R * Math.sin(a1));
+    geodesicArc(a1, a2, phi, h);
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = colors['--accent'];
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(C, C, R, a1, a2, false);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colors['--warm'];
+    ctx.stroke();
+    dot(C + R * Math.cos(a1), C + R * Math.sin(a1), 3.6, colors['--warm']);
+    dot(C + R * Math.cos(a2), C + R * Math.sin(a2), 3.6, colors['--warm']);
+
+    var tipx = C + R * rho * Math.cos(phi), tipy = C + R * rho * Math.sin(phi);
+    dot(tipx, tipy, 3.2, colors['--accent']);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'italic 17px "STIX Two Text", Georgia, serif';
+    ctx.fillStyle = colors['--warm'];
+    ctx.fillText('A', C + (R + 13) * Math.cos(phi), C + (R + 13) * Math.sin(phi));
+    var lx = tipx - 20 * Math.cos(phi), ly = tipy - 20 * Math.sin(phi);
+    ctx.fillStyle = colors['--accent'];
+    ctx.fillText('γ', lx - 3, ly);
+    ctx.font = 'italic 11px "STIX Two Text", Georgia, serif';
+    ctx.fillText('A', lx + 5, ly + 5);
+
+    if (ellOut) ellOut.textContent = (h / Math.PI).toFixed(2);
+  }
+  function step(now) {
+    raf = 0;
+    if (!visible) return;
+    var idle = !pointerActive && !motionQuery.matches;
+    if (idle) {
+      var t = (now - t0) / 1000;
+      target.phi = -Math.PI / 3 + 0.75 * Math.sin(t / 7);
+      target.rho = 0.44 + 0.2 * Math.sin(t / 4.3);
+    }
+    var k = pointerActive ? 0.22 : 0.06;
+    var dphi = wrapAngle(target.phi - state.phi), drho = target.rho - state.rho;
+    state.phi = wrapAngle(state.phi + dphi * k);
+    state.rho += drho * k;
+    render();
+    if (idle || Math.abs(dphi) > 1e-3 || Math.abs(drho) > 1e-3) raf = requestAnimationFrame(step);
+  }
+  function kick() { if (!raf && visible) raf = requestAnimationFrame(step); }
+
+  function setFromPointer(e) {
+    var r = canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left - C) / R, y = (e.clientY - r.top - C) / R;
+    target.phi = Math.atan2(y, x);
+    target.rho = Math.min(0.94, Math.hypot(x, y));
+    pointerActive = true;
+    kick();
+  }
+  canvas.addEventListener('pointermove', setFromPointer);
+  canvas.addEventListener('pointerdown', setFromPointer);
+  canvas.addEventListener('pointerleave', function () { pointerActive = false; t0 = performance.now() - 0; kick(); });
+  canvas.addEventListener('pointercancel', function () { pointerActive = false; kick(); });
+  canvas.addEventListener('keydown', function (e) {
+    var used = true;
+    if (e.key === 'ArrowLeft') target.phi -= 0.12;
+    else if (e.key === 'ArrowRight') target.phi += 0.12;
+    else if (e.key === 'ArrowUp') target.rho = Math.max(0.03, target.rho - 0.05);
+    else if (e.key === 'ArrowDown') target.rho = Math.min(0.94, target.rho + 0.05);
+    else used = false;
+    if (used) { e.preventDefault(); pointerActive = true; kick(); }
+  });
+  canvas.addEventListener('blur', function () { pointerActive = false; kick(); });
+
+  function resize() {
+    var w = canvas.parentElement.getBoundingClientRect().width;
+    if (!w) return;
+    size = Math.round(w);
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    C = size / 2;
+    R = C - 26;
+    readColors();
+    drawBase();
+    render();
+    kick();
+  }
+  function refreshColors() { if (!size) return; readColors(); drawBase(); render(); }
+
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas.parentElement);
+  else window.addEventListener('resize', resize);
+  resize();
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', refreshColors);
+  new MutationObserver(refreshColors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', kick);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) kick();
+    }).observe(canvas);
+  }
+})();
+</script>
+</body>
+</html>
