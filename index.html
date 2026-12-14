@@ -237,6 +237,18 @@ h1 { font-size: clamp(2.6rem, 1.3rem + 4.4vw, 4.5rem); line-height: 1.0; letter-
   font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.62rem);
   line-height: 1.35; color: var(--ink); margin-top: 20px; max-width: 32ch;
 }
+.excited { margin-top: 18px; max-width: 62ch; }
+.excited-label {
+  font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 8px;
+}
+.topics { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.topics li {
+  font-size: 0.88rem; line-height: 1.3; padding: 4px 11px; border-radius: 999px;
+  color: var(--accent-ink); background: var(--accent-soft); border: 1px solid transparent;
+}
+.big-q { margin-top: 12px; color: var(--ink-2); font-size: 1.02rem; line-height: 1.5; }
+.big-q em { color: var(--ink); }
 .bio { margin-top: 18px; max-width: 62ch; color: var(--ink-2); font-size: 1.06rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .btn {
@@ -729,7 +741,18 @@ a.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
         <p class="eyebrow">hep-th · gr-qc<br>Rice University · Houston</p>
       </div>
       <h1 id="name">Ignacio Quiroz Vargas</h1>
-      <p class="lede">I use black holes to understand quantum systems that leak, and I study how the early universe makes particles out of nothing.</p>
+      <p class="lede">I use black holes to understand quantum systems that leak, and I study how the early universe makes particles out of nothing. I also teach COLL&nbsp;166: Quantum Gravity at Rice.</p>
+      <div class="excited">
+        <p class="excited-label">Excited about</p>
+        <ul class="topics">
+          <li>Quantum gravity</li>
+          <li>Holography</li>
+          <li>Strongly interacting systems</li>
+          <li>Dark matter &amp; dark energy</li>
+          <li>Cosmology</li>
+        </ul>
+        <p class="big-q">The questions I'd most love to answer: <em>what is the quantum nature of black holes?</em> <em>What gave rise to our universe, even before inflation?</em> And <em>what is dark matter, and what is dark energy?</em></p>
+      </div>
       <p class="bio">Everyone calls me Nacho, hence the nacho-shaped Feynman diagram up in the corner. I'm a senior at Rice, finishing degrees in physics and in electrical and computer engineering, and I'm applying to hep-th PhD programs for Fall&nbsp;2027. I work with Andreas Karch (UT&nbsp;Austin) on open quantum systems in holography, with Andrew Long, Rocky Kolb and Glenn Starkman on particle production in curved universes, and with Kaden Hazzard (Rice) on paraparticles. I'm from La&nbsp;Paz, Bolivia, which sits at 3,640&nbsp;m, so Houston feels very flat.</p>
       <div class="actions">
         <a class="btn primary" href="assets/Ignacio_Quiroz_Vargas_CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-down"/></svg>CV (PDF)</a>
